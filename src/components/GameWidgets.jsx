@@ -320,6 +320,71 @@ export const MonsterSprite = ({ id, isMinion = false, customAssets = {}, size = 
 // ============================================================================
 // 4. ALL 23 IN-SYLLABUS HKDSE APPARATUS, LATTICE & SPECTRUM SVG DIAGRAMS
 // ============================================================================
+// Vector GHS / Exam Hazard Warning Diamond Pictogram (Zero text spoilers, crisp line art!)
+const HazardDiamond = ({ cx, cy, r = 26, type = 'flammable' }) => (
+  <g>
+    <polygon
+      points={`${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`}
+      fill="#ffffff"
+      stroke="#dc2626"
+      strokeWidth="3.2"
+    />
+    {type === 'flammable' && (
+      <g transform={`translate(${cx}, ${cy})`}>
+        <line x1="-10" y1="12" x2="10" y2="12" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+        <path
+          d="M0 11 C-8 11 -11 4 -7 -3 C-5 -7 -6 -10 -3 -13 C-1 -9 0 -7 1 -15 C6 -9 9 -3 7 3 C9 1 10 -2 10 -4 C12 2 9 11 0 11 Z"
+          fill="#0f172a"
+        />
+        <path d="M0 10 C-3 10 -4 6 -2 2 C-1 0 0 -2 1 -5 C3 -1 4 3 3 7 C2 9 1 10 0 10 Z" fill="#ffffff" />
+      </g>
+    )}
+    {type === 'oxidising' && (
+      <g transform={`translate(${cx}, ${cy})`}>
+        <line x1="-10" y1="13" x2="10" y2="13" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="0" cy="5.5" r="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2.4" />
+        <path
+          d="M-6 2 C-8 -3 -5 -8 -3 -11 C-2 -7 -1 -8 0 -16 C3 -10 5 -8 5 -12 C8 -7 9 -2 6 2 Z"
+          fill="#0f172a"
+        />
+      </g>
+    )}
+    {type === 'corrosive' && (
+      <g transform={`translate(${cx}, ${cy})`}>
+        {/* Left tilted test tube */}
+        <path d="M-13 -10 L-4 -5 L-6 -2 L-15 -7 Z" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+        <circle cx="-4" cy="0" r="1.3" fill="#0f172a" />
+        <circle cx="-4" cy="4" r="1.3" fill="#0f172a" />
+        {/* Right tilted test tube */}
+        <path d="M13 -10 L4 -5 L6 -2 L15 -7 Z" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+        <circle cx="4" cy="0" r="1.3" fill="#0f172a" />
+        <circle cx="4" cy="3.5" r="1.3" fill="#0f172a" />
+        {/* Metal bar with corroded notch on bottom-left */}
+        <path d="M-13 7 L-6 7 L-4 9.5 L-2 7 L-1 7 L-1 11 L-13 11 Z" fill="#0f172a" />
+        {/* Hand silhouette with corroded notch on bottom-right */}
+        <path d="M1 7 L3 7 L4.5 9.5 L6 7 L13 7 L13 10.5 L2 10.5 Z" fill="#0f172a" />
+      </g>
+    )}
+    {type === 'irritant' && (
+      <g transform={`translate(${cx}, ${cy})`}>
+        <rect x="-2.4" y="-12" width="4.8" height="15" rx="2.2" fill="#0f172a" />
+        <circle cx="0" cy="9" r="2.7" fill="#0f172a" />
+      </g>
+    )}
+    {type === 'toxic' && (
+      <g transform={`translate(${cx}, ${cy})`}>
+        <line x1="-10" y1="4" x2="10" y2="12" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+        <line x1="-10" y1="12" x2="10" y2="4" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="0" cy="-4" r="7.2" fill="#0f172a" />
+        <rect x="-3.8" y="1" width="7.6" height="4.2" rx="1" fill="#0f172a" />
+        <circle cx="-2.6" cy="-4.5" r="1.7" fill="#ffffff" />
+        <circle cx="2.6" cy="-4.5" r="1.7" fill="#ffffff" />
+        <polygon points="0,-2.2 -1.2,0.2 1.2,0.2" fill="#ffffff" />
+      </g>
+    )}
+  </g>
+);
+
 export const ChemDiagramBox = ({ diagramId }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -371,75 +436,495 @@ export const ChemDiagramBox = ({ diagramId }) => {
         return (
           <svg viewBox="0 0 350 135" className="w-full max-w-md mx-auto">
             <circle cx="70" cy="86" r="25" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2.2" />
-            <circle cx="65" cy="104" r="2" fill="#0f172a" /><circle cx="74" cy="105" r="2" fill="#0f172a" />
-            <text x="12" y="110" fontSize="8.5" fontWeight="bold">Granules S</text>
+            <path d="M46 92 Q70 97 94 92 A24 24 0 0 1 46 92 Z" fill="#38bdf8" opacity="0.5" />
+            <circle cx="65" cy="104" r="2.2" fill="#0f172a" /><circle cx="74" cy="105" r="2.2" fill="#0f172a" />
+            <text x="16" y="88" fontSize="8.8" fontWeight="bold">sea water</text>
+            <text x="28" y="108" fontSize="9.5" fontWeight="bold" fill="#b45309">S →</text>
             <rect x="62" y="32" width="16" height="30" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
             <line x1="70" y1="15" x2="70" y2="52" stroke="#dc2626" strokeWidth="2.4" /><circle cx="70" cy="52" r="3.5" fill="#dc2626" />
-            <text x="82" y="25" fontSize="8.5" fontWeight="bold" fill="#b91c1c">Bulb at side-arm</text>
-            <text x="22" y="128" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 Heat (Sea water)</text>
+            <text x="44" y="128" fontSize="9.5" fontWeight="bold" fill="#dc2626">↑ heat</text>
             <line x1="78" y1="50" x2="255" y2="94" stroke="#0f172a" strokeWidth="3" />
             <polygon points="120,53 220,78 214,95 114,70" fill="#bae6fd" opacity="0.75" stroke="#0284c7" strokeWidth="2" />
-            <text x="102" y="106" fontSize="8.5" fontWeight="bold" fill="#0369a1">↑ Water IN (Lower)</text>
-            <text x="184" y="48" fontSize="8.5" fontWeight="bold" fill="#0369a1">Water OUT (Upper) ↑</text>
+            <text x="148" y="55" fontSize="8.5" fontWeight="bold">condenser</text>
+            <text x="104" y="106" fontSize="8.5" fontWeight="bold" fill="#0369a1">↑ water in</text>
+            <text x="188" y="48" fontSize="8.5" fontWeight="bold" fill="#0369a1">water out ↑</text>
             <polygon points="255,93 240,124 276,124" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
-            <text x="268" y="90" fontSize="8.5" fontWeight="bold" fill="#15803d">Open vent ✓</text>
-          </svg>
-        );
-      case 'diag_w1_hazard_labels':
-        return (
-          <svg viewBox="0 0 340 100" className="w-full max-w-md mx-auto">
-            {[[45, 'Explosive', '💥'], [122, 'Flammable', '🔥'], [199, 'Oxidising', '⭕🔥'], [276, 'Corrosive', '🧪']].map(([x, l, ic]) => (
-              <g key={l}>
-                <polygon points={`${x},10 ${x + 27},37 ${x},64 ${x - 27},37`} fill="#fff7ed" stroke="#dc2626" strokeWidth="3" />
-                <text x={x} y="42" textAnchor="middle" fontSize="13" fontWeight="bold">{ic}</text>
-                <text x={x} y="84" textAnchor="middle" fontSize="9" fontWeight="bold">{l}</text>
-              </g>
-            ))}
-          </svg>
-        );
-      case 'diag_w1_particulate_mix':
-        return (
-          <svg viewBox="0 0 340 100" className="w-full max-w-md mx-auto">
-            <rect x="12" y="12" width="96" height="62" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
-            <circle cx="35" cy="35" r="5" fill="#2563eb" /><circle cx="44" cy="35" r="5" fill="#2563eb" />
-            <circle cx="72" cy="54" r="5" fill="#ef4444" /><circle cx="81" cy="54" r="5" fill="#ef4444" />
-            <text x="60" y="90" textAnchor="middle" fontSize="8.5" fontWeight="bold">2 Elements (N₂+O₂)</text>
-            <rect x="122" y="12" width="96" height="62" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
-            <circle cx="165" cy="43" r="5" fill="#2563eb" /><circle cx="175" cy="43" r="5" fill="#2563eb" />
-            <circle cx="157" cy="35" r="4" fill="#ef4444" /><circle cx="183" cy="51" r="4" fill="#ef4444" />
-            <text x="170" y="90" textAnchor="middle" fontSize="8.5" fontWeight="bold">1 Compound</text>
-            <rect x="232" y="12" width="96" height="62" rx="6" fill="#fefce8" stroke="#0f172a" strokeWidth="2" />
-            <circle cx="255" cy="34" r="5" fill="#2563eb" /><circle cx="264" cy="34" r="5" fill="#ef4444" />
-            <circle cx="294" cy="54" r="5" fill="#2563eb" /><circle cx="285" cy="59" r="4" fill="#ef4444" /><circle cx="303" cy="59" r="4" fill="#ef4444" />
-            <text x="280" y="90" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#b45309">2 Compounds (NO+NO₂)</text>
+            <text x="280" y="120" fontSize="8.8" fontWeight="bold" fill="#0369a1">water</text>
           </svg>
         );
       case 'diag_w1_slanted_tube':
         return (
-          <svg viewBox="0 0 330 120" className="w-full max-w-sm mx-auto">
+          <svg viewBox="0 0 335 122" className="w-full max-w-sm mx-auto">
             <g transform="rotate(14 105 46)">
               <rect x="45" y="34" width="115" height="22" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
               <rect x="50" y="40" width="34" height="12" rx="3" fill="#3b82f6" />
             </g>
-            <text x="25" y="23" fontSize="9" fontWeight="bold" fill="#1d4ed8">CuSO₄·5H₂O (mouth slanted down!)</text>
-            <text x="48" y="86" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 Strong Heat</text>
+            <text x="24" y="23" fontSize="8.8" fontWeight="bold" fill="#1d4ed8">hydrated copper(II) sulphate crystals</text>
+            <text x="48" y="86" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 heat</text>
             <path d="M158 60 L215 60 L215 92" fill="none" stroke="#0f172a" strokeWidth="2.4" />
-            <rect x="188" y="72" width="54" height="38" fill="#bae6fd" stroke="#0284c7" strokeWidth="2" />
-            <rect x="205" y="54" width="20" height="48" rx="5" fill="#fff" stroke="#0f172a" strokeWidth="2" />
-            <text x="246" y="94" fontSize="8.5" fontWeight="bold" fill="#0369a1">Ice bath (Liquid Y)</text>
+            <rect x="188" y="72" width="54" height="40" fill="#bae6fd" stroke="#0284c7" strokeWidth="2" />
+            <rect x="205" y="54" width="20" height="50" rx="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <text x="248" y="88" fontSize="8.5" fontWeight="bold" fill="#334155">colourless liquid</text>
+            <text x="248" y="102" fontSize="8.5" fontWeight="bold" fill="#0369a1">(cold water bath)</text>
           </svg>
         );
-      case 'diag_w1_limestone_curve':
+      case 'diag_pp1_q43_distil_ice':
         return (
-          <svg viewBox="0 0 310 120" className="w-full max-w-xs mx-auto">
-            <line x1="45" y1="100" x2="280" y2="100" stroke="#0f172a" strokeWidth="2" />
-            <line x1="45" y1="100" x2="45" y2="14" stroke="#0f172a" strokeWidth="2" />
-            <path d="M45 26 Q115 30 155 70 L270 70" fill="none" stroke="#2563eb" strokeWidth="2.5" />
-            <text x="170" y="83" fontSize="9" fontWeight="bold" fill="#1d4ed8">Curve P: Pure CaCO₃ (5.6 g)</text>
-            <path d="M45 26 Q110 28 148 52 L270 52" fill="none" stroke="#dc2626" strokeDasharray="5 3" strokeWidth="2.5" />
-            <text x="155" y="46" fontSize="9" fontWeight="bold" fill="#dc2626">Curve Q: Impure (&gt; 5.6 g)</text>
-            <text x="12" y="30" fontSize="8.5" fontWeight="bold">10.0g</text>
-            <text x="130" y="115" fontSize="9" fontWeight="bold">Heating Time</text>
+          <svg viewBox="0 0 350 136" className="w-full max-w-md mx-auto">
+            <circle cx="66" cy="84" r="24" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2.2" />
+            <path d="M43 90 Q66 95 89 90 A23 23 0 0 1 43 90 Z" fill="#38bdf8" opacity="0.5" />
+            <circle cx="61" cy="102" r="2" fill="#0f172a" /><circle cx="70" cy="103" r="2" fill="#0f172a" />
+            <text x="8" y="60" fontSize="8.5" fontWeight="bold" fill="#334155">anti-bumping</text>
+            <text x="14" y="70" fontSize="8.5" fontWeight="bold" fill="#334155">granules</text>
+            <line x1="38" y1="73" x2="58" y2="99" stroke="#475569" strokeWidth="1.2" />
+            <rect x="60" y="36" width="12" height="25" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <rect x="59" y="30" width="14" height="7" rx="1.5" fill="#334155" />
+            <text x="38" y="128" fontSize="9.5" fontWeight="bold" fill="#dc2626">↑ heat</text>
+            <line x1="72" y1="46" x2="255" y2="90" stroke="#0f172a" strokeWidth="2.8" />
+            <polygon points="116,49 218,74 212,92 110,67" fill="#bae6fd" opacity="0.75" stroke="#0284c7" strokeWidth="2" />
+            <text x="144" y="53" fontSize="8.5" fontWeight="bold" fill="#0f172a">condenser</text>
+            <line x1="122" y1="70" x2="116" y2="90" stroke="#0284c7" strokeWidth="2" />
+            <text x="95" y="102" fontSize="8.5" fontWeight="bold" fill="#0369a1">↑ water in</text>
+            <line x1="204" y1="70" x2="210" y2="50" stroke="#0284c7" strokeWidth="2" />
+            <text x="190" y="45" fontSize="8.5" fontWeight="bold" fill="#0369a1">water out ↑</text>
+            <line x1="255" y1="90" x2="255" y2="106" stroke="#0f172a" strokeWidth="2.6" />
+            <rect x="230" y="84" width="52" height="44" rx="3" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+            <rect x="247" y="74" width="16" height="46" rx="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <rect x="234" y="96" width="9" height="8" fill="#bae6fd" stroke="#0284c7" />
+            <rect x="268" y="102" width="9" height="8" fill="#bae6fd" stroke="#0284c7" />
+            <text x="287" y="110" fontSize="9" fontWeight="bold" fill="#0369a1">iced water</text>
+          </svg>
+        );
+      case 'diag_pp1_sq27_bp_table':
+        return (
+          <svg viewBox="0 0 310 92" className="w-full max-w-xs mx-auto">
+            <rect x="10" y="8" width="290" height="76" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <rect x="10" y="8" width="290" height="24" rx="4" fill="#1e293b" />
+            <text x="24" y="24" fontSize="9.5" fontWeight="bold" fill="#fde047">Compound</text>
+            <text x="135" y="24" fontSize="9.5" fontWeight="bold" fill="#fde047">P</text>
+            <text x="230" y="24" fontSize="9.5" fontWeight="bold" fill="#fde047">Q</text>
+            <line x1="12" y1="56" x2="298" y2="56" stroke="#cbd5e1" />
+            <text x="20" y="48" fontSize="9" fontWeight="bold">Molecular formula</text>
+            <text x="122" y="48" fontSize="9.5" fontFamily="monospace" fontWeight="bold">C₃H₆O</text>
+            <text x="218" y="48" fontSize="9.5" fontFamily="monospace" fontWeight="bold">C₃H₈O</text>
+            <text x="20" y="74" fontSize="9" fontWeight="bold">Boiling point / °C</text>
+            <text x="124" y="74" fontSize="9.5" fontFamily="monospace" fontWeight="bold" fill="#b91c1c">68.4</text>
+            <text x="220" y="74" fontSize="9.5" fontFamily="monospace" fontWeight="bold" fill="#b91c1c">69.8</text>
+          </svg>
+        );
+      case 'diag_pp1_q40_hazard_123':
+        return (
+          <svg viewBox="0 0 330 102" className="w-full max-w-sm mx-auto">
+            <HazardDiamond cx={62} cy={42} r={28} type="corrosive" />
+            <text x="62" y="90" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0f172a">(1)</text>
+            <HazardDiamond cx={165} cy={42} r={28} type="flammable" />
+            <text x="165" y="90" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0f172a">(2)</text>
+            <HazardDiamond cx={268} cy={42} r={28} type="oxidising" />
+            <text x="268" y="90" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0f172a">(3)</text>
+          </svg>
+        );
+      case 'diag_pp1_q12_flammable_cyl':
+        return (
+          <svg viewBox="0 0 260 118" className="w-full max-w-xs mx-auto">
+            <rect x="96" y="24" width="68" height="86" rx="16" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="122" y="10" width="16" height="14" rx="2" fill="#475569" stroke="#0f172a" strokeWidth="2" />
+            <line x1="115" y1="10" x2="145" y2="10" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+            <HazardDiamond cx={130} cy={66} r={25} type="flammable" />
+          </svg>
+        );
+      case 'diag_pp1_q18_corr_oxid':
+        return (
+          <svg viewBox="0 0 280 96" className="w-full max-w-xs mx-auto">
+            <rect x="30" y="8" width="220" height="80" rx="10" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <HazardDiamond cx={95} cy={48} r={28} type="corrosive" />
+            <HazardDiamond cx={185} cy={48} r={28} type="oxidising" />
+          </svg>
+        );
+      case 'diag_pp1_q56_four_bottles':
+        return (
+          <svg viewBox="0 0 350 124" className="w-full max-w-md mx-auto">
+            {[
+              [48, 'W', 'flammable'],
+              [132, 'X', 'oxidising'],
+              [216, 'Y', 'irritant'],
+              [300, 'Z', 'toxic']
+            ].map(([cx, lbl, hType]) => (
+              <g key={lbl}>
+                <rect x={cx - 10} y="10" width="20" height="11" rx="2" fill="#cbd5e1" stroke="#0f172a" strokeWidth="1.8" />
+                <rect x={cx - 28} y="21" width="56" height="76" rx="8" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+                <HazardDiamond cx={cx} cy={59} r={21} type={hType} />
+                <text x={cx} y="114" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0f172a">{lbl}</text>
+              </g>
+            ))}
+          </svg>
+        );
+      case 'diag_pp1_q16_air_table':
+        return (
+          <svg viewBox="0 0 280 108" className="w-full max-w-xs mx-auto">
+            <rect x="12" y="8" width="256" height="92" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <rect x="12" y="8" width="256" height="23" rx="4" fill="#1e293b" />
+            <text x="30" y="23" fontSize="9.5" fontWeight="bold" fill="#fde047">Component</text>
+            <text x="155" y="23" fontSize="9.5" fontWeight="bold" fill="#fde047">Boiling point / °C</text>
+            {[
+              ['argon', '−186'],
+              ['nitrogen', '−196'],
+              ['oxygen', '−183']
+            ].map(([c, bp], i) => (
+              <g key={c}>
+                <line x1="14" y1={31 + i * 23} x2="266" y2={31 + i * 23} stroke="#e2e8f0" />
+                <text x="34" y={47 + i * 23} fontSize="9.5" fontWeight="bold">{c}</text>
+                <text x="184" y={47 + i * 23} fontSize="9.5" fontFamily="monospace" fontWeight="bold">{bp}</text>
+              </g>
+            ))}
+          </svg>
+        );
+      case 'diag_pp1_q22_mp_bp_table':
+        return (
+          <svg viewBox="0 0 320 124" className="w-full max-w-sm mx-auto">
+            <rect x="10" y="6" width="300" height="112" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <rect x="10" y="6" width="300" height="22" rx="4" fill="#1e293b" />
+            <text x="22" y="21" fontSize="9" fontWeight="bold" fill="#fde047">Substance</text>
+            <text x="108" y="21" fontSize="9" fontWeight="bold" fill="#fde047">Melting point / °C</text>
+            <text x="212" y="21" fontSize="9" fontWeight="bold" fill="#fde047">Boiling point / °C</text>
+            {[
+              ['W', '−114', '12'],
+              ['X', '−9', '78'],
+              ['Y', '48', '210'],
+              ['Z', '−63', '61']
+            ].map(([s, mp, bp], i) => (
+              <g key={s}>
+                <line x1="12" y1={28 + i * 22} x2="308" y2={28 + i * 22} stroke="#e2e8f0" />
+                <text x="42" y={43 + i * 22} fontSize="9.5" fontWeight="bold">{s}</text>
+                <text x="142" y={43 + i * 22} fontSize="9.5" fontFamily="monospace" fontWeight="bold">{mp}</text>
+                <text x="246" y={43 + i * 22} fontSize="9.5" fontFamily="monospace" fontWeight="bold">{bp}</text>
+              </g>
+            ))}
+          </svg>
+        );
+      case 'diag_pp1_q09_particulate_4box':
+        return (
+          <svg viewBox="0 0 340 134" className="w-full max-w-md mx-auto">
+            {/* W: Mixture of 2 elements (N2 + O2) */}
+            <rect x="10" y="8" width="152" height="54" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <text x="18" y="23" fontSize="10" fontWeight="bold">W</text>
+            <circle cx="52" cy="28" r="5" fill="#0f172a" /><circle cx="62" cy="28" r="5" fill="#0f172a" />
+            <circle cx="118" cy="46" r="5" fill="#0f172a" /><circle cx="128" cy="46" r="5" fill="#0f172a" />
+            <circle cx="98" cy="24" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="108" cy="24" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="58" cy="48" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="68" cy="48" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            {/* X: Pure single compound (NO only) */}
+            <rect x="178" y="8" width="152" height="54" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <text x="186" y="23" fontSize="10" fontWeight="bold">X</text>
+            <circle cx="224" cy="26" r="5" fill="#0f172a" />
+            <circle cx="234" cy="26" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="282" cy="30" r="5" fill="#0f172a" />
+            <circle cx="292" cy="30" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="248" cy="48" r="5" fill="#0f172a" />
+            <circle cx="258" cy="48" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            {/* Y: Mixture of 1 element (N2) + 1 compound (NO2) */}
+            <rect x="10" y="72" width="152" height="54" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <text x="18" y="87" fontSize="10" fontWeight="bold">Y</text>
+            <circle cx="54" cy="92" r="5" fill="#0f172a" /><circle cx="64" cy="92" r="5" fill="#0f172a" />
+            <circle cx="118" cy="112" r="5" fill="#0f172a" /><circle cx="128" cy="112" r="5" fill="#0f172a" />
+            <circle cx="106" cy="88" r="5" fill="#0f172a" />
+            <circle cx="96" cy="92" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="116" cy="92" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="66" cy="112" r="5" fill="#0f172a" />
+            <circle cx="56" cy="116" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="76" cy="116" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            {/* Z: Mixture of 2 compounds (NO + NO2) */}
+            <rect x="178" y="72" width="152" height="54" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <text x="186" y="87" fontSize="10" fontWeight="bold">Z</text>
+            <circle cx="222" cy="90" r="5" fill="#0f172a" />
+            <circle cx="232" cy="90" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="286" cy="112" r="5" fill="#0f172a" />
+            <circle cx="296" cy="112" r="5" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="286" cy="88" r="5" fill="#0f172a" />
+            <circle cx="276" cy="92" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="296" cy="92" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="234" cy="112" r="5" fill="#0f172a" />
+            <circle cx="224" cy="116" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <circle cx="244" cy="116" r="4.8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+          </svg>
+        );
+      case 'diag_pp1_q42_filtration':
+        return (
+          <svg viewBox="0 0 300 134" className="w-full max-w-xs mx-auto">
+            <line x1="88" y1="10" x2="136" y2="54" stroke="#475569" strokeWidth="3" strokeLinecap="round" />
+            <polygon points="108,34 164,34 140,68 140,94 132,94 132,68" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <polyline points="114,36 136,64 158,36" fill="none" stroke="#2563eb" strokeDasharray="3 2" strokeWidth="1.8" />
+            <path d="M126 54 Q136 60 146 54 Z" fill="#94a3b8" />
+            <rect x="114" y="84" width="44" height="42" rx="3" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
+            <rect x="116" y="108" width="40" height="16" fill="#bae6fd" opacity="0.7" />
+            <circle cx="136" cy="100" r="2" fill="#0284c7" />
+            <text x="172" y="44" fontSize="8.8" fontWeight="bold">Filter paper &amp; funnel</text>
+            <text x="172" y="60" fontSize="8.8" fontWeight="bold" fill="#475569">← Residue</text>
+            <text x="172" y="116" fontSize="8.8" fontWeight="bold" fill="#0369a1">← Filtrate</text>
+          </svg>
+        );
+      case 'diag_pp1_crystallisation':
+        return (
+          <svg viewBox="0 0 340 120" className="w-full max-w-md mx-auto">
+            {/* Step 1: Evaporating dish on steam bath */}
+            <path d="M34 44 Q74 68 114 44 Z" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2.2" />
+            <rect x="48" y="48" width="52" height="36" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <rect x="50" y="66" width="48" height="16" fill="#bae6fd" />
+            <text x="53" y="61" fontSize="8" fontWeight="bold" fill="#0369a1">steam</text>
+            <text x="48" y="102" fontSize="9" fontWeight="bold" fill="#dc2626">↑ Heat to concentrate</text>
+            <text x="138" y="62" fontSize="14" fontWeight="bold">➔</text>
+            {/* Step 2: Slow cooling at room temp -> crystals */}
+            <path d="M188 56 Q236 84 284 56 Z" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2.2" />
+            <polygon points="222,66 230,61 236,68" fill="#2563eb" />
+            <polygon points="238,68 247,62 252,69" fill="#2563eb" />
+            <line x1="184" y1="53" x2="288" y2="53" stroke="#64748b" strokeDasharray="4 2" strokeWidth="2" />
+            <text x="184" y="44" fontSize="8.5" fontWeight="bold" fill="#334155">Filter paper cover</text>
+            <text x="184" y="102" fontSize="9" fontWeight="bold" fill="#15803d">Cool slowly ➔ Crystals</text>
+          </svg>
+        );
+      case 'diag_pp1_flame_test':
+        return (
+          <svg viewBox="0 0 320 116" className="w-full max-w-sm mx-auto">
+            {/* Watch glass with sample + conc. HCl */}
+            <path d="M24 88 Q58 102 92 88" fill="#f1f5f9" stroke="#0f172a" strokeWidth="2.2" />
+            <ellipse cx="58" cy="89" rx="14" ry="3.5" fill="#cbd5e1" />
+            <text x="16" y="107" fontSize="8.2" fontWeight="bold">Sample + conc. HCl</text>
+            {/* Bunsen burner with open air hole & non-luminous flame */}
+            <rect x="195" y="98" width="54" height="8" rx="2" fill="#334155" />
+            <rect x="215" y="58" width="14" height="40" fill="#64748b" stroke="#0f172a" strokeWidth="1.8" />
+            <rect x="219" y="84" width="6" height="7" fill="#fef08a" stroke="#0f172a" />
+            <text x="235" y="91" fontSize="8" fontWeight="bold" fill="#334155">Air hole open</text>
+            <path d="M222 58 C210 42 214 22 222 10 C230 22 234 42 222 58 Z" fill="#38bdf8" opacity="0.55" stroke="#0284c7" strokeWidth="1.5" />
+            <path d="M222 58 C217 48 218 36 222 28 C226 36 227 48 222 58 Z" fill="#bae6fd" />
+            {/* Glass handle + Platinum wire loop */}
+            <line x1="115" y1="48" x2="165" y2="44" stroke="#0f172a" strokeWidth="4.5" strokeLinecap="round" />
+            <line x1="165" y1="44" x2="216" y2="40" stroke="#475569" strokeWidth="1.8" />
+            <circle cx="219" cy="40" r="3" fill="none" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="108" y="36" fontSize="8.5" fontWeight="bold" fill="#1e293b">Platinum wire</text>
+          </svg>
+        );
+      case 'diag_pp1_q39_heat_marble_limewater':
+        return (
+          <svg viewBox="0 0 340 124" className="w-full max-w-md mx-auto">
+            <rect x="38" y="34" width="112" height="22" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+            <circle cx="52" cy="47" r="4" fill="#e2e8f0" stroke="#475569" />
+            <circle cx="61" cy="48" r="3.8" fill="#e2e8f0" stroke="#475569" />
+            <circle cx="70" cy="47" r="4" fill="#e2e8f0" stroke="#475569" />
+            <rect x="144" y="33" width="8" height="24" rx="1.5" fill="#334155" />
+            <text x="38" y="25" fontSize="9" fontWeight="bold">Marble / Limestone</text>
+            <text x="44" y="82" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 Strong Heat</text>
+            <path d="M152 45 L242 45 L242 98" fill="none" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="226" y="54" width="32" height="58" rx="8" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+            <rect x="228" y="76" width="28" height="34" rx="6" fill="#e0f2fe" opacity="0.8" />
+            <circle cx="242" cy="92" r="2.2" fill="#ffffff" stroke="#0284c7" />
+            <circle cx="245" cy="84" r="2" fill="#ffffff" stroke="#0284c7" />
+            <text x="266" y="88" fontSize="9" fontWeight="bold" fill="#0369a1">Limewater</text>
+          </svg>
+        );
+      case 'diag_pp1_flame_and_acid':
+        return (
+          <svg viewBox="0 0 340 116" className="w-full max-w-md mx-auto">
+            <rect x="8" y="8" width="154" height="100" rx="8" fill="#faf5ff" stroke="#0f172a" strokeWidth="2" />
+            <text x="18" y="24" fontSize="9" fontWeight="bold" fill="#6b21a8">Step 1: Flame Test on Z</text>
+            <rect x="96" y="68" width="12" height="32" fill="#64748b" stroke="#0f172a" strokeWidth="1.6" />
+            <path d="M102 68 C90 52 94 34 102 24 C110 34 114 52 102 68 Z" fill="#d8b4fe" stroke="#9333ea" strokeWidth="1.8" />
+            <line x1="36" y1="54" x2="98" y2="50" stroke="#334155" strokeWidth="2.2" />
+            <text x="22" y="96" fontSize="8.5" fontWeight="bold" fill="#7e22ce">Lilac flame observed</text>
+            <rect x="178" y="8" width="154" height="100" rx="8" fill="#f0fdf4" stroke="#0f172a" strokeWidth="2" />
+            <text x="188" y="24" fontSize="9" fontWeight="bold" fill="#166534">Step 2: Z(s) + dil. HCl(aq)</text>
+            <rect x="242" y="34" width="26" height="62" rx="7" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+            <rect x="244" y="60" width="22" height="34" rx="5" fill="#dcfce7" />
+            <circle cx="252" cy="78" r="2.2" fill="#ffffff" stroke="#16a34a" />
+            <circle cx="258" cy="70" r="2.2" fill="#ffffff" stroke="#16a34a" />
+            <circle cx="254" cy="63" r="2" fill="#ffffff" stroke="#16a34a" />
+            <text x="192" y="54" fontSize="8.5" fontWeight="bold">dil. HCl</text>
+            <text x="274" y="76" fontSize="8.5" fontWeight="bold" fill="#15803d">Colourless</text>
+            <text x="274" y="88" fontSize="8.5" fontWeight="bold" fill="#15803d">gas bubbles</text>
+          </svg>
+        );
+      case 'diag_pp1_excess_co2_limewater':
+        return (
+          <svg viewBox="0 0 345 110" className="w-full max-w-md mx-auto">
+            <rect x="16" y="28" width="78" height="62" rx="8" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
+            <text x="55" y="54" textAnchor="middle" fontSize="8.8" fontWeight="bold">Clear</text>
+            <text x="55" y="68" textAnchor="middle" fontSize="8.8" fontWeight="bold" fill="#0369a1">Limewater</text>
+            <text x="104" y="52" fontSize="8" fontWeight="bold">+ CO₂</text>
+            <text x="110" y="66" fontSize="13" fontWeight="bold">➔</text>
+            <rect x="134" y="28" width="80" height="62" rx="8" fill="#f1f5f9" stroke="#0f172a" strokeWidth="2" />
+            <text x="174" y="54" textAnchor="middle" fontSize="8.8" fontWeight="bold">Milky White</text>
+            <text x="174" y="68" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#475569">CaCO₃(s)</text>
+            <text x="220" y="46" fontSize="7.8" fontWeight="bold" fill="#b91c1c">+ excess</text>
+            <text x="225" y="56" fontSize="7.8" fontWeight="bold" fill="#b91c1c">CO₂ + H₂O</text>
+            <text x="232" y="70" fontSize="13" fontWeight="bold">➔</text>
+            <rect x="256" y="28" width="78" height="62" rx="8" fill="#ecfdf5" stroke="#0f172a" strokeWidth="2" />
+            <text x="295" y="54" textAnchor="middle" fontSize="8.8" fontWeight="bold" fill="#15803d">Clear Solution</text>
+            <text x="295" y="68" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#166534">Product = ?</text>
+          </svg>
+        );
+      case 'diag_pp1_q25_lime_flow':
+        return (
+          <svg viewBox="0 0 345 92" className="w-full max-w-md mx-auto">
+            <rect x="10" y="28" width="76" height="36" rx="6" fill="#fef9c3" stroke="#0f172a" strokeWidth="2" />
+            <text x="48" y="50" textAnchor="middle" fontSize="9.5" fontWeight="bold">quicklime</text>
+            <line x1="86" y1="46" x2="128" y2="46" stroke="#0f172a" strokeWidth="2.2" />
+            <polygon points="128,46 121,42 121,50" fill="#0f172a" />
+            <text x="107" y="38" textAnchor="middle" fontSize="8.2" fontWeight="bold" fill="#0369a1">Process 1</text>
+            <rect x="130" y="28" width="78" height="36" rx="6" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+            <text x="169" y="50" textAnchor="middle" fontSize="9.5" fontWeight="bold">limewater</text>
+            <line x1="208" y1="46" x2="250" y2="46" stroke="#0f172a" strokeWidth="2.2" />
+            <polygon points="250,46 243,42 243,50" fill="#0f172a" />
+            <text x="229" y="38" textAnchor="middle" fontSize="8.2" fontWeight="bold" fill="#b45309">Process 2</text>
+            <rect x="252" y="28" width="84" height="36" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <text x="294" y="44" textAnchor="middle" fontSize="8.8" fontWeight="bold">calcium</text>
+            <text x="294" y="56" textAnchor="middle" fontSize="8.8" fontWeight="bold">carbonate</text>
+          </svg>
+        );
+      case 'diag_pp1_q04_caco3_graphs':
+        return (
+          <svg viewBox="0 0 340 134" className="w-full max-w-md mx-auto">
+            {/* W: Horizontal constant */}
+            <rect x="8" y="6" width="156" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="16" y="20" fontSize="9.5" fontWeight="bold">W</text>
+            <line x1="36" y1="52" x2="148" y2="52" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="36" y1="52" x2="36" y2="14" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="36" y1="26" x2="144" y2="26" stroke="#2563eb" strokeWidth="2.2" />
+            <text x="18" y="34" fontSize="7.5" fontWeight="bold">mass</text>
+            <text x="128" y="60" fontSize="7.5" fontWeight="bold">time</text>
+            {/* X: Drops to zero */}
+            <rect x="176" y="6" width="156" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="184" y="20" fontSize="9.5" fontWeight="bold">X</text>
+            <line x1="204" y1="52" x2="316" y2="52" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="204" y1="52" x2="204" y2="14" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M204 20 Q238 24 268 52 L312 52" fill="none" stroke="#dc2626" strokeWidth="2.2" />
+            <text x="186" y="34" fontSize="7.5" fontWeight="bold">mass</text>
+            <text x="296" y="60" fontSize="7.5" fontWeight="bold">time</text>
+            {/* Y: Drops and plateaus above zero */}
+            <rect x="8" y="70" width="156" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="16" y="84" fontSize="9.5" fontWeight="bold">Y</text>
+            <line x1="36" y1="116" x2="148" y2="116" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="36" y1="116" x2="36" y2="78" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M36 84 Q68 88 94 102 L144 102" fill="none" stroke="#16a34a" strokeWidth="2.4" />
+            <text x="18" y="98" fontSize="7.5" fontWeight="bold">mass</text>
+            <text x="128" y="124" fontSize="7.5" fontWeight="bold">time</text>
+            {/* Z: Increases and plateaus */}
+            <rect x="176" y="70" width="156" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="184" y="84" fontSize="9.5" fontWeight="bold">Z</text>
+            <line x1="204" y1="116" x2="316" y2="116" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="204" y1="116" x2="204" y2="78" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M204 108 Q238 86 272 86 L312 86" fill="none" stroke="#9333ea" strokeWidth="2.2" />
+            <text x="186" y="98" fontSize="7.5" fontWeight="bold">mass</text>
+            <text x="296" y="124" fontSize="7.5" fontWeight="bold">time</text>
+          </svg>
+        );
+      case 'diag_pp1_q50_impure_caco3':
+        return (
+          <svg viewBox="0 0 320 132" className="w-full max-w-sm mx-auto">
+            <line x1="48" y1="108" x2="292" y2="108" stroke="#0f172a" strokeWidth="2" />
+            <line x1="48" y1="108" x2="48" y2="14" stroke="#0f172a" strokeWidth="2" />
+            <text x="8" y="26" fontSize="8.8" fontWeight="bold">Mass (g)</text>
+            <text x="145" y="124" fontSize="9" fontWeight="bold">Time (min)</text>
+            {/* Dotted curve: pure calcium carbonate */}
+            <path d="M48 28 Q106 32 156 68 L268 68" fill="none" stroke="#0f172a" strokeDasharray="4 3" strokeWidth="2.2" />
+            <text x="155" y="63" fontSize="8" fontWeight="bold" fill="#334155">pure calcium carbonate</text>
+            {/* Solid curve P: higher final plateau */}
+            <path d="M48 28 Q102 30 146 48 L268 48" fill="none" stroke="#16a34a" strokeWidth="2.2" />
+            <text x="274" y="51" fontSize="9.5" fontWeight="bold" fill="#15803d">P</text>
+            {/* Solid curve Q: faster to same plateau */}
+            <path d="M48 28 Q78 32 108 68 L268 68" fill="none" stroke="#2563eb" strokeWidth="2" />
+            <text x="274" y="71" fontSize="9.5" fontWeight="bold" fill="#1d4ed8">Q</text>
+            {/* Solid curve R: lower plateau */}
+            <path d="M48 28 Q112 40 164 86 L268 86" fill="none" stroke="#ea580c" strokeWidth="2" />
+            <text x="274" y="89" fontSize="9.5" fontWeight="bold" fill="#c2410c">R</text>
+            {/* Solid curve S: drops to zero */}
+            <path d="M48 28 Q118 52 178 108 L268 108" fill="none" stroke="#dc2626" strokeWidth="2" />
+            <text x="274" y="107" fontSize="9.5" fontWeight="bold" fill="#b91c1c">S</text>
+          </svg>
+        );
+      case 'diag_pp1_three_tests':
+        return (
+          <svg viewBox="0 0 345 104" className="w-full max-w-md mx-auto">
+            <rect x="8" y="10" width="104" height="84" rx="7" fill="#fff7ed" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="60" y="26" textAnchor="middle" fontSize="8.8" fontWeight="bold">(1) Flame Test</text>
+            <path d="M60 76 C51 62 53 46 60 36 C67 46 69 62 60 76 Z" fill="#fb923c" opacity="0.8" />
+            <line x1="24" y1="62" x2="58" y2="58" stroke="#0f172a" strokeWidth="2" />
+            <rect x="120" y="10" width="104" height="84" rx="7" fill="#f0f9ff" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="172" y="26" textAnchor="middle" fontSize="8.8" fontWeight="bold">(2) + dil. HCl(aq)</text>
+            <rect x="160" y="38" width="24" height="46" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <rect x="162" y="58" width="20" height="24" rx="4" fill="#bae6fd" />
+            <text x="172" y="52" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#0369a1">?</text>
+            <rect x="232" y="10" width="104" height="84" rx="7" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="284" y="24" textAnchor="middle" fontSize="8.2" fontWeight="bold">(3) + dil. HNO₃</text>
+            <text x="284" y="35" textAnchor="middle" fontSize="8.2" fontWeight="bold">&amp; AgNO₃(aq)</text>
+            <rect x="272" y="42" width="24" height="42" rx="6" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" />
+            <rect x="274" y="60" width="20" height="22" rx="4" fill="#e2e8f0" />
+          </svg>
+        );
+      case 'diag_pp1_sq10_closed_distil':
+        return (
+          <svg viewBox="0 0 355 138" className="w-full max-w-md mx-auto">
+            {/* Water bath beaker + round-bottomed flask */}
+            <rect x="34" y="72" width="66" height="44" rx="3" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+            <circle cx="67" cy="88" r="21" fill="#fef9c3" stroke="#0f172a" strokeWidth="2.2" />
+            <circle cx="63" cy="103" r="1.8" fill="#0f172a" /><circle cx="71" cy="103" r="1.8" fill="#0f172a" />
+            <rect x="61" y="34" width="12" height="33" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <rect x="60" y="28" width="14" height="7" fill="#334155" />
+            <line x1="67" y1="14" x2="67" y2="54" stroke="#dc2626" strokeWidth="2.2" />
+            <circle cx="67" cy="54" r="3" fill="#dc2626" />
+            <text x="80" y="24" fontSize="8.2" fontWeight="bold">thermometer</text>
+            <text x="16" y="130" fontSize="8.8" fontWeight="bold" fill="#dc2626">↑ heat in a water bath</text>
+            {/* Condenser */}
+            <line x1="73" y1="48" x2="265" y2="92" stroke="#0f172a" strokeWidth="2.8" />
+            <polygon points="118,51 220,75 214,93 112,69" fill="#bae6fd" opacity="0.75" stroke="#0284c7" strokeWidth="2" />
+            <text x="108" y="105" fontSize="8.2" fontWeight="bold" fill="#0369a1">↑ water in</text>
+            <text x="188" y="48" fontSize="8.2" fontWeight="bold" fill="#0369a1">water out ↑</text>
+            {/* COMPLETELY SEALED receiver stopper & round-bottomed flask (NO VENT!) */}
+            <rect x="259" y="89" width="14" height="10" rx="1.5" fill="#1e293b" />
+            <line x1="266" y1="90" x2="266" y2="108" stroke="#0f172a" strokeWidth="2.6" />
+            <circle cx="266" cy="115" r="16" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+            <text x="280" y="96" fontSize="8.2" fontWeight="bold" fill="#be123c">← Airtight stopper</text>
+            <text x="284" y="107" fontSize="8" fontWeight="bold" fill="#be123c">(No air vent!)</text>
+          </svg>
+        );
+      case 'diag_pp1_q53_caco3_litmus':
+        return (
+          <svg viewBox="0 0 350 128" className="w-full max-w-md mx-auto">
+            {/* Tube 1: Heating CaCO3(s) */}
+            <rect x="24" y="34" width="96" height="22" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+            <rect x="30" y="44" width="32" height="9" rx="3" fill="#e2e8f0" stroke="#475569" />
+            <rect x="114" y="33" width="7" height="24" fill="#334155" />
+            <text x="30" y="25" fontSize="9" fontWeight="bold">CaCO₃(s)</text>
+            <text x="38" y="78" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 heat</text>
+            {/* Tube 2: Wash bottle with water + neutral purple litmus */}
+            <path d="M121 45 L186 45 L186 98" fill="none" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="168" y="54" width="52" height="60" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+            <rect x="167" y="50" width="54" height="7" rx="1.5" fill="#334155" />
+            <rect x="170" y="76" width="48" height="36" rx="4" fill="#e9d5ff" />
+            <circle cx="186" cy="90" r="2" fill="#ffffff" stroke="#7e22ce" />
+            <text x="150" y="124" fontSize="8.2" fontWeight="bold" fill="#6b21a8">water + a few drops of litmus</text>
+            {/* Outlet Y + burning splint */}
+            <path d="M204 64 L204 38 L266 38" fill="none" stroke="#0f172a" strokeWidth="2.4" />
+            <text x="268" y="32" fontSize="10" fontWeight="bold" fill="#0f172a">Y</text>
+            <line x1="278" y1="42" x2="324" y2="58" stroke="#92400e" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M276 42 C271 34 273 26 276 21 C279 26 281 34 276 42 Z" fill="#f97316" />
+            <text x="272" y="72" fontSize="8.5" fontWeight="bold" fill="#b45309">burning splint</text>
+          </svg>
+        );
+      case 'diag_pp1_q55_cu_air_syringes':
+        return (
+          <svg viewBox="0 0 345 112" className="w-full max-w-md mx-auto">
+            <line x1="8" y1="48" x2="42" y2="48" stroke="#334155" strokeWidth="4" />
+            <rect x="28" y="36" width="70" height="24" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+            <rect x="40" y="38" width="6" height="20" fill="#1e293b" />
+            <text x="48" y="51" fontSize="8.5" fontWeight="bold" fill="#0369a1">dry air</text>
+            <line x1="98" y1="48" x2="118" y2="48" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="118" y="40" width="108" height="16" fill="#fff7ed" stroke="#0f172a" strokeWidth="2.2" />
+            <rect x="148" y="46" width="48" height="7" rx="2" fill="#ea580c" />
+            <text x="152" y="31" fontSize="9.5" fontWeight="bold" fill="#9a3412">copper</text>
+            <text x="148" y="78" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 heat</text>
+            <line x1="226" y1="48" x2="246" y2="48" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="246" y="36" width="70" height="24" fill="#f8fafc" stroke="#0f172a" strokeWidth="2" />
+            <rect x="252" y="38" width="6" height="20" fill="#1e293b" />
+            <line x1="258" y1="48" x2="336" y2="48" stroke="#334155" strokeWidth="4" />
           </svg>
         );
       case 'diag_w2_isotope_bar':
@@ -636,6 +1121,146 @@ export const ChemDiagramBox = ({ diagramId }) => {
             ))}
             <text x="195" y="44" fontSize="9.5" fontWeight="bold" fill="#b45309">● Na⁺ (6:6)</text>
             <text x="195" y="68" fontSize="9.5" fontWeight="bold" fill="#15803d">● Cl⁻ (Giant Lattice)</text>
+          </svg>
+        );
+      case 'diag_w3_heat_oxide_splint':
+        return (
+          <svg viewBox="0 0 320 118" className="w-full max-w-sm mx-auto">
+            <g transform="rotate(-14 140 62)">
+              <rect x="65" y="50" width="126" height="22" rx="7" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+              <rect x="70" y="54" width="30" height="14" rx="4" fill="#334155" />
+            </g>
+            <text x="58" y="42" fontSize="9.5" fontWeight="bold" fill="#1e293b">Solid Z</text>
+            <text x="56" y="102" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 Strong Heat</text>
+            <line x1="195" y1="36" x2="245" y2="18" stroke="#92400e" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="193" cy="37" r="5" fill="#f97316" />
+            <circle cx="193" cy="37" r="2.5" fill="#fef08a" />
+            <text x="206" y="48" fontSize="9" fontWeight="bold" fill="#b45309">Glowing splint relights!</text>
+          </svg>
+        );
+      case 'diag_w3_ag2o_graph':
+        return (
+          <svg viewBox="0 0 340 132" className="w-full max-w-md mx-auto">
+            <rect x="6" y="6" width="158" height="56" rx="6" fill="#ecfdf5" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="14" y="20" fontSize="9.5" fontWeight="bold" fill="#15803d">W:</text>
+            <line x1="34" y1="54" x2="148" y2="54" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="34" y1="54" x2="34" y2="14" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M34 22 L54 22 Q78 24 96 40 L144 40" fill="none" stroke="#16a34a" strokeWidth="2.4" />
+            <text x="102" y="36" fontSize="7.5" fontWeight="bold" fill="#166534">Ag(s) &gt; 0</text>
+            <rect x="176" y="6" width="158" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="184" y="20" fontSize="9.5" fontWeight="bold">X:</text>
+            <line x1="204" y1="54" x2="318" y2="54" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="204" y1="54" x2="204" y2="14" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M204 20 L275 54 L314 54" fill="none" stroke="#dc2626" strokeWidth="2.2" />
+            <rect x="6" y="70" width="158" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="14" y="84" fontSize="9.5" fontWeight="bold">Y:</text>
+            <line x1="34" y1="118" x2="148" y2="118" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="34" y1="118" x2="34" y2="78" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M34 108 Q70 86 104 86 L144 86" fill="none" stroke="#2563eb" strokeWidth="2.2" />
+            <rect x="176" y="70" width="158" height="56" rx="6" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.6" />
+            <text x="184" y="84" fontSize="9.5" fontWeight="bold">Z:</text>
+            <line x1="204" y1="118" x2="318" y2="118" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="204" y1="118" x2="204" y2="78" stroke="#0f172a" strokeWidth="1.5" />
+            <path d="M204 86 L224 86 L276 118 L314 118" fill="none" stroke="#9333ea" strokeWidth="2.2" />
+          </svg>
+        );
+      case 'diag_w3_steam_metal':
+        return (
+          <svg viewBox="0 0 345 122" className="w-full max-w-md mx-auto">
+            <rect x="18" y="30" width="150" height="24" rx="5" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.2" />
+            <rect x="22" y="33" width="32" height="18" rx="3" fill="#bae6fd" stroke="#0284c7" />
+            <text x="16" y="23" fontSize="8.5" fontWeight="bold" fill="#0369a1">Moist glass wool</text>
+            <rect x="96" y="42" width="34" height="9" rx="2" fill="#64748b" stroke="#0f172a" />
+            <text x="95" y="23" fontSize="9" fontWeight="bold">Metal X</text>
+            <text x="16" y="72" fontSize="8" fontWeight="bold" fill="#d97706">🔥 Warm occasionally</text>
+            <text x="92" y="86" fontSize="9" fontWeight="bold" fill="#dc2626">🔥🔥 Strong Heat</text>
+            <path d="M168 42 L212 42 L242 98 L272 98" fill="none" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="222" y="74" width="98" height="38" fill="#bae6fd" stroke="#0f172a" strokeWidth="2" />
+            <rect x="258" y="26" width="26" height="74" rx="4" fill="#f0f9ff" stroke="#0f172a" strokeWidth="2" />
+            <text x="255" y="20" fontSize="9" fontWeight="bold" fill="#15803d">H₂(g)</text>
+          </svg>
+        );
+      case 'diag_w3_syringe_cu':
+        return (
+          <svg viewBox="0 0 345 110" className="w-full max-w-md mx-auto">
+            <rect x="28" y="36" width="68" height="24" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+            <line x1="8" y1="48" x2="42" y2="48" stroke="#334155" strokeWidth="4" />
+            <rect x="40" y="38" width="6" height="20" fill="#1e293b" />
+            <rect x="116" y="40" width="112" height="16" fill="#fff7ed" stroke="#0f172a" strokeWidth="2.2" />
+            <line x1="96" y1="48" x2="116" y2="48" stroke="#0f172a" strokeWidth="2.4" />
+            <line x1="228" y1="48" x2="248" y2="48" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="145" y="46" width="54" height="7" rx="2" fill="#ea580c" />
+            <text x="122" y="31" fontSize="9" fontWeight="bold" fill="#9a3412">Excess Cu powder</text>
+            <text x="138" y="78" fontSize="9.5" fontWeight="bold" fill="#dc2626">🔥 Strong Heat</text>
+            <rect x="248" y="36" width="68" height="24" fill="#e0f2fe" stroke="#0f172a" strokeWidth="2" />
+            <rect x="296" y="38" width="6" height="20" fill="#1e293b" />
+            <line x1="302" y1="48" x2="336" y2="48" stroke="#334155" strokeWidth="4" />
+            <text x="68" y="98" fontSize="8.5" fontWeight="bold" fill="#334155">50 cm³ N₂ + 30 cm³ O₂ + 15 cm³ Ar</text>
+          </svg>
+        );
+      case 'diag_w3_rust_dishes':
+        return (
+          <svg viewBox="0 0 345 115" className="w-full max-w-md mx-auto">
+            {[
+              [60, 'Dish I: Fe + Mg', '#f472b6', '#fef08a', 'Mg protects Fe'],
+              [172, 'Dish II: Fe + Cu', '#3b82f6', '#f472b6', 'Fe: Blue | Cu: Pink'],
+              [284, 'Dish III: Fe + Zn', '#f472b6', '#fef08a', 'Zn protects Fe']
+            ].map(([cx, title, c1, c2, sub]) => (
+              <g key={title}>
+                <circle cx={cx} cy="54" r="36" fill="#fef9c3" stroke="#0f172a" strokeWidth="2" />
+                <circle cx={cx - 10} cy="54" r="12" fill={c1} opacity="0.55" />
+                <circle cx={cx + 12} cy="54" r="12" fill={c2} opacity="0.65" />
+                <line x1={cx - 18} y1="62" x2={cx + 16} y2="46" stroke="#334155" strokeWidth="4" strokeLinecap="round" />
+                <line x1={cx - 4} y1="44" x2={cx + 14} y2="64" stroke="#b45309" strokeWidth="2.5" />
+                <text x={cx} y="13" textAnchor="middle" fontSize="8.5" fontWeight="bold">{title}</text>
+                <text x={cx} y="104" textAnchor="middle" fontSize="7.8" fontWeight="bold" fill="#1e3a8a">{sub}</text>
+              </g>
+            ))}
+          </svg>
+        );
+      case 'diag_w3_anodisation':
+        return (
+          <svg viewBox="0 0 345 130" className="w-full max-w-md mx-auto">
+            {[
+              [8, 6, 'W', 'Al at (−)', 'dil. H₂SO₄', '#fff1f2', '#be123c'],
+              [178, 6, 'X', 'Al at (+)', 'dil. H₂SO₄', '#ecfdf5', '#15803d'],
+              [8, 68, 'Y', 'Al at (+)', 'conc. NaCl', '#fff7ed', '#c2410c'],
+              [178, 68, 'Z', 'Al at (−)', 'conc. NaCl', '#f8fafc', '#334155']
+            ].map(([x, y, k, pol, elec, bg, col]) => (
+              <g key={k}>
+                <rect x={x} y={y} width="158" height="54" rx="6" fill={bg} stroke="#0f172a" strokeWidth="1.7" />
+                <text x={x + 8} y={y + 16} fontSize="10" fontWeight="bold" fill={col}>{k}:</text>
+                <text x={x + 28} y={y + 18} fontSize="9.5" fontWeight="bold" fill={col}>{pol} | Pt at other</text>
+                <text x={x + 28} y={y + 36} fontSize="9" fontWeight="bold" fill="#0f172a">Electrolyte: {elec}</text>
+              </g>
+            ))}
+          </svg>
+        );
+      case 'diag_w3_pipe_protection':
+        return (
+          <svg viewBox="0 0 345 112" className="w-full max-w-md mx-auto">
+            <rect x="8" y="10" width="104" height="90" rx="6" fill="#ecfdf5" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="60" y="25" textAnchor="middle" fontSize="8.8" fontWeight="bold" fill="#15803d">Set-up (1)</text>
+            <circle cx="38" cy="64" r="14" fill="#64748b" stroke="#0f172a" strokeWidth="2" />
+            <text x="38" y="67" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#fff">Fe</text>
+            <rect x="72" y="54" width="24" height="20" fill="#fde047" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="84" y="67" textAnchor="middle" fontSize="8" fontWeight="bold">Mg</text>
+            <line x1="52" y1="64" x2="72" y2="64" stroke="#0f172a" strokeWidth="2" />
+            <rect x="120" y="10" width="104" height="90" rx="6" fill="#ecfdf5" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="172" y="25" textAnchor="middle" fontSize="8.8" fontWeight="bold" fill="#15803d">Set-up (2)</text>
+            <text x="172" y="42" textAnchor="middle" fontSize="8.5" fontWeight="bold">d.c. (−)   (+)</text>
+            <circle cx="148" cy="70" r="13" fill="#64748b" stroke="#0f172a" strokeWidth="2" />
+            <text x="148" y="73" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#fff">Fe</text>
+            <rect x="186" y="60" width="20" height="20" fill="#94a3b8" stroke="#0f172a" strokeWidth="1.8" />
+            <line x1="148" y1="46" x2="148" y2="57" stroke="#0f172a" strokeWidth="1.8" />
+            <line x1="196" y1="46" x2="196" y2="60" stroke="#dc2626" strokeWidth="1.8" />
+            <rect x="232" y="10" width="104" height="90" rx="6" fill="#fff1f2" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="284" y="25" textAnchor="middle" fontSize="8.8" fontWeight="bold" fill="#be123c">Set-up (3)</text>
+            <circle cx="262" cy="64" r="14" fill="#64748b" stroke="#0f172a" strokeWidth="2" />
+            <text x="262" y="67" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#fff">Fe</text>
+            <rect x="296" y="54" width="24" height="20" fill="#fb923c" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="308" y="67" textAnchor="middle" fontSize="8" fontWeight="bold">Cu</text>
+            <line x1="276" y1="64" x2="296" y2="64" stroke="#0f172a" strokeWidth="2" />
           </svg>
         );
       case 'diag_cracking':
